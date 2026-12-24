@@ -9,7 +9,7 @@ A small request triage and assignment app built for the QuickOps Full Stack asse
 - Vitest
 
 ## Setup & Run
-```bash
+
 npm install
 npm run dev      # starts on http://localhost:3000
 npx vitest run   # run tests
@@ -17,11 +17,12 @@ npm run build    # production build check
 
 ## API
 
-Method	Route	What it does
-GET	/api/agents	Lists agents with usedPoints and remainingCapacity
-GET	/api/requests	Lists requests ordered by priority, createdAt, then id
-POST	/api/requests	Validates input and creates a new unassigned request (201)
-POST	/api/assignments/run	Runs assignment, saves results, returns { assignedCount, unassignedIds, requests }
+| Method | Route | What it does |
+| --- | --- | --- |
+| GET | `/api/agents` | Lists agents with `usedPoints` and `remainingCapacity` |
+| GET | `/api/requests` | Lists requests ordered by priority, createdAt, then id |
+| POST | `/api/requests` | Validates input and creates a new unassigned request (201) |
+| POST | `/api/assignments/run` | Runs assignment, saves results, returns `{ assignedCount, unassignedIds, requests }` |
 
 POST /api/requests expects:
 
@@ -46,9 +47,13 @@ Assumptions: string compare for A1/A2/A3 tie-break; new IDs are R + next number;
 Improvement with more time: make the whole run atomic with a concurrency guard, and paginate/virtualize the list for larger queues.
 
 ## Tests
- ## Tests
+
 - `lib/assign.test.ts` (5 tests): capacity-based selection, `no_matching_skill`, `no_capacity`, lowest-ID tie-break, idempotent rerun.
 - `lib/validate.test.ts` (4 tests): valid input + title trim, title length bounds, invalid priority/skill/effort, non-integer values.
+
+## Screenshots
+https://./screenshots/queue-initial.png
+https://./screenshots/queue-after-run.png
 
 ## Incomplete items
 None.
