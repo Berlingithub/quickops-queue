@@ -46,13 +46,9 @@ Assumptions: string compare for A1/A2/A3 tie-break; new IDs are R + next number;
 Improvement with more time: make the whole run atomic with a concurrency guard, and paginate/virtualize the list for larger queues.
 
 ## Tests
-lib/assign.test.ts covers:
-
--- picking the agent with most remaining capacity after assignment
--- no_matching_skill
--- no_capacity
--- tie-break by lowest agent ID
--- idempotent second run
+ ## Tests
+- `lib/assign.test.ts` (5 tests): capacity-based selection, `no_matching_skill`, `no_capacity`, lowest-ID tie-break, idempotent rerun.
+- `lib/validate.test.ts` (4 tests): valid input + title trim, title length bounds, invalid priority/skill/effort, non-integer values.
 
 ## Incomplete items
 None.
