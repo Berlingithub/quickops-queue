@@ -39,3 +39,8 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# SQLite runtime files
+quickops.db
+quickops.db-wal
+quickops.db-shm
